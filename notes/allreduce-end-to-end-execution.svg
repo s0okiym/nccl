@@ -1,0 +1,347 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1240" width="1600" height="1240" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <!-- Background & Shadow Filters -->
+    <filter id="cardShadow" x="-2%" y="-2%" width="104%" height="106%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+    <!-- Arrowheads -->
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrowIndigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4F46E5"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7C3AED"/>
+    </marker>
+    <marker id="arrowEmerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrowRose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#E11D48"/>
+    </marker>
+    <marker id="arrowSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <linearGradient id="headerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="50%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1600" height="1240" fill="#F8FAFC"/>
+
+  <!-- Header Banner -->
+  <rect x="24" y="16" width="1552" height="66" rx="10" fill="url(#headerGrad)" filter="url(#cardShadow)"/>
+  <text x="48" y="45" fill="#F8FAFC" font-size="21" font-weight="700" letter-spacing="0.3">NCCL AllReduce End-to-End Execution Pipeline (v2.32.6-1)</text>
+  <text x="48" y="67" fill="#94A3B8" font-size="13" font-weight="500">Host Control Plane (Enqueue / Tune / Preconnect / Plan)  &#x2192;  CUDA Stream &amp; Work FIFO  &#x2192;  Device Kernel (Channels / Primitives)  &#x2192;  P2P / NVLS / Proxy &amp; NIC</text>
+
+  <!-- Legend (top right of banner) -->
+  <g transform="translate(1075, 28)">
+    <rect x="0" y="0" width="480" height="42" rx="6" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+    <line x1="16" y1="21" x2="46" y2="21" stroke="#38BDF8" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+    <text x="54" y="25" fill="#E2E8F0" font-size="11.5">Control / Launch Flow</text>
+    <line x1="190" y1="21" x2="220" y2="21" stroke="#10B981" stroke-width="2.2" marker-end="url(#arrowEmerald)"/>
+    <text x="228" y="25" fill="#E2E8F0" font-size="11.5">Data / Reduction Flow</text>
+    <line x1="365" y1="21" x2="395" y2="21" stroke="#F43F5E" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrowRose)"/>
+    <text x="403" y="25" fill="#E2E8F0" font-size="11.5">Async / Poll</text>
+  </g>
+
+  <!-- ==================== STAGE 1: API ENTRY & TASK ENQUEUE ==================== -->
+  <rect x="24" y="96" width="1552" height="140" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.5"/>
+  <rect x="24" y="96" width="1552" height="30" rx="10" fill="#2563EB"/>
+  <rect x="24" y="114" width="1552" height="12" fill="#2563EB"/>
+  <text x="42" y="116" fill="#FFFFFF" font-size="13.5" font-weight="700">STAGE 1 &#x2014; API Entry, Validation, Group Semantics &amp; Task Enqueue (Host CPU)</text>
+  <text x="1560" y="116" text-anchor="end" fill="#DBEAFE" font-size="11.5" font-family="monospace">collectives.cc / enqueue.cc / group.cc</text>
+
+  <!-- 1.1 -->
+  <rect x="44" y="138" width="290" height="84" rx="7" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.2" filter="url(#cardShadow)"/>
+  <text x="58" y="158" fill="#1E3A8A" font-size="13" font-weight="700">1.1 ncclAllReduce() / ConfigImpl</text>
+  <text x="58" y="176" fill="#334155" font-size="11.5" font-family="monospace">struct ncclInfo { ncclFuncAllReduce,</text>
+  <text x="58" y="192" fill="#334155" font-size="11.5" font-family="monospace">  sendbuff, recvbuff, count, op,</text>
+  <text x="58" y="208" fill="#334155" font-size="11.5" font-family="monospace">  CHUNKSTEPS=4, SLICESTEPS=2 }</text>
+
+  <!-- 1.2 -->
+  <rect x="368" y="138" width="320" height="84" rx="7" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.2" filter="url(#cardShadow)"/>
+  <text x="382" y="158" fill="#1E3A8A" font-size="13" font-weight="700">1.2 ncclEnqueueCheck() &amp; Checks</text>
+  <text x="382" y="176" fill="#334155" font-size="11.5">&#x2022; CommCheck / ncclCommEnsureReady()</text>
+  <text x="382" y="192" fill="#334155" font-size="11.5">&#x2022; Implicit ncclGroupStartInternal() (depth++)</text>
+  <text x="382" y="208" fill="#334155" font-size="11.5">&#x2022; ArgsCheck() + taskAppend() + opCount++</text>
+
+  <!-- 1.3 -->
+  <rect x="722" y="138" width="450" height="84" rx="7" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.2" filter="url(#cardShadow)"/>
+  <text x="736" y="158" fill="#1E3A8A" font-size="13" font-weight="700">1.3 taskAppend() &#x2192; Routing &amp; collTaskAppend()</text>
+  <text x="736" y="176" fill="#334155" font-size="11.5">&#x2022; Fast-paths: count==0 (skip) | nRanks==1 &#x2192; ncclLaunchOneRank()</text>
+  <text x="736" y="192" fill="#334155" font-size="11.5">&#x2022; CE path: CTA_POLICY_ZERO &amp; ceAvailable &#x2192; ceCollTaskAppend()</text>
+  <text x="736" y="208" fill="#0F172A" font-size="11.5" font-weight="600">&#x2022; Default: collTaskAppend() &#x2192; ncclTaskCollSorterInsert(trafficBytes=2&#xD7;size)</text>
+
+  <!-- 1.4 -->
+  <rect x="1206" y="138" width="350" height="84" rx="7" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.2" filter="url(#cardShadow)"/>
+  <text x="1220" y="158" fill="#1E3A8A" font-size="13" font-weight="700">1.4 ncclGroupEndInternal()</text>
+  <text x="1220" y="176" fill="#334155" font-size="11.5">&#x2022; Decrement ncclGroupDepth; if == 0 trigger launch</text>
+  <text x="1220" y="192" fill="#334155" font-size="11.5">&#x2022; groupLaunch() &#x2192; groupLaunchLegacy() (default)</text>
+  <text x="1220" y="208" fill="#64748B" font-size="11" font-family="monospace">  (or groupLaunchEnqueueRearch if ENQUEUE_REARCH=1)</text>
+
+  <!-- Arrows Stage 1 -->
+  <line x1="334" y1="180" x2="364" y2="180" stroke="#2563EB" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <line x1="688" y1="180" x2="718" y2="180" stroke="#2563EB" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <line x1="1172" y1="180" x2="1202" y2="180" stroke="#2563EB" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+  <!-- ==================== STAGE 2: PREPARE, TUNING, PRECONNECT & PLAN ==================== -->
+  <rect x="24" y="252" width="1552" height="172" rx="10" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1.5"/>
+  <rect x="24" y="252" width="1552" height="30" rx="10" fill="#4F46E5"/>
+  <rect x="24" y="270" width="1552" height="12" fill="#4F46E5"/>
+  <text x="42" y="272" fill="#FFFFFF" font-size="13.5" font-weight="700">STAGE 2 &#x2014; Task Preparation, Cost-Model Tuning, Lazy Preconnect, Buffer Registration &amp; Kernel Planning</text>
+  <text x="1560" y="272" text-anchor="end" fill="#E0E7FF" font-size="11.5" font-family="monospace">enqueue.cc / tuning.cc / coll_reg.cc</text>
+
+  <!-- 2.1 -->
+  <rect x="44" y="294" width="356" height="116" rx="7" fill="#FFFFFF" stroke="#A5B4FC" stroke-width="1.2" filter="url(#cardShadow)"/>
+  <text x="58" y="314" fill="#312E81" font-size="13" font-weight="700">2.1 ncclPrepareTasks() &amp; Tuning</text>
+  <text x="58" y="332" fill="#334155" font-size="11.5">&#x2022; Symmetric check: ncclMakeSymmetricTaskList()</text>
+  <text x="58" y="348" fill="#334155" font-size="11.5">&#x2022; Bin by (fn, op, ty) &amp; aggregate within 4&#xD7; size</text>
+  <text x="58" y="364" fill="#334155" font-size="11.5">&#x2022; ncclGetAlgoInfo() &#x2192; ncclTuningCompute():</text>
+  <text x="58" y="380" fill="#1E1B4B" font-size="11.5" font-weight="600">  Pick Algo (Ring/Tree/NVLS/CollNet) &amp; Proto</text>
+  <text x="58" y="396" fill="#475569" font-size="11" font-family="monospace">  (LL / LL128 / Simple), nWarps, nMaxChannels</text>
+
+  <!-- 2.2 -->
+  <rect x="428" y="294" width="356" height="116" rx="7" fill="#FFFFFF" stroke="#A5B4FC" stroke-width="1.2" filter="url(#cardShadow)"/>
+  <text x="442" y="314" fill="#312E81" font-size="13" font-weight="700">2.2 ncclCollPreconnect() (Async Threads)</text>
+  <text x="442" y="332" fill="#334155" font-size="11.5">&#x2022; Triggered per clique if runtimeConn &amp; unconnected</text>
+  <text x="442" y="348" fill="#334155" font-size="11.5">&#x2022; ncclTransportRingConnect() / TreeConnect()</text>
+  <text x="442" y="364" fill="#334155" font-size="11.5">&#x2022; NvlsBufferSetup() / CollNetDirectBufferSetup()</text>
+  <text x="442" y="380" fill="#334155" font-size="11.5">&#x2022; Allocates peer connectors (NCCL_STEPS = 8 slots,</text>
+  <text x="442" y="396" fill="#475569" font-size="11" font-family="monospace">  buffs[LL/LL128/SIMPLE], head, tail, connFifo)</text>
+
+  <!-- 2.3 -->
+  <rect x="812" y="294" width="356" height="116" rx="7" fill="#FFFFFF" stroke="#A5B4FC" stroke-width="1.2" filter="url(#cardShadow)"/>
+  <text x="826" y="314" fill="#312E81" font-size="13" font-weight="700">2.3 ncclTasksRegAndEnqueue()</text>
+  <text x="826" y="332" fill="#334155" font-size="11.5">&#x2022; ncclRegisterCollBuffers() (Local / Graph UB)</text>
+  <text x="826" y="348" fill="#334155" font-size="11.5">&#x2022; Checks IPC P2P (NCCL_IPC_REG_BUFFER),</text>
+  <text x="826" y="364" fill="#334155" font-size="11.5">  NVLS Multicast (NCCL_NVLS_REG_BUFFER),</text>
+  <text x="826" y="380" fill="#334155" font-size="11.5">  GPUDirect RDMA (NCCL_NET_REG_BUFFER)</text>
+  <text x="826" y="396" fill="#475569" font-size="11" font-family="monospace">  Builds ncclDevWorkColl / CollReg on memScoped</text>
+
+  <!-- 2.4 -->
+  <rect x="1196" y="294" width="360" height="116" rx="7" fill="#FFFFFF" stroke="#A5B4FC" stroke-width="1.2" filter="url(#cardShadow)"/>
+  <text x="1210" y="314" fill="#312E81" font-size="13" font-weight="700">2.4 scheduleCollTasksToPlan() &amp; finishPlan()</text>
+  <text x="1210" y="332" fill="#334155" font-size="11.5">&#x2022; ncclComputeCollChannelLayout(): splits count</text>
+  <text x="1210" y="348" fill="#334155" font-size="11.5">  across channels &#x2192; count{Lo, Mid, Hi}</text>
+  <text x="1210" y="364" fill="#334155" font-size="11.5">&#x2022; calcCollChunking(): chunkSize, nLoops, ProxyOp</text>
+  <text x="1210" y="380" fill="#334155" font-size="11.5">&#x2022; ncclAddWorkBatchToPlan() + ncclAddProxyOpIfNeeded()</text>
+  <text x="1210" y="396" fill="#475569" font-size="11" font-family="monospace">  Selects workStorageType: Args / Fifo / Persistent</text>
+
+  <!-- Arrows Stage 1 -> Stage 2 -> inside Stage 2 -->
+  <path d="M 1380 222 L 1380 238 L 222 238 L 222 290" fill="none" stroke="#4F46E5" stroke-width="2" marker-end="url(#arrowIndigo)"/>
+  <line x1="400" y1="352" x2="424" y2="352" stroke="#4F46E5" stroke-width="2" marker-end="url(#arrowIndigo)"/>
+  <line x1="784" y1="352" x2="808" y2="352" stroke="#4F46E5" stroke-width="2" marker-end="url(#arrowIndigo)"/>
+  <line x1="1168" y1="352" x2="1192" y2="352" stroke="#4F46E5" stroke-width="2" marker-end="url(#arrowIndigo)"/>
+
+  <!-- ==================== STAGE 3: STREAM SYNC, WORK UPLOAD & LAUNCH ==================== -->
+  <rect x="24" y="440" width="1552" height="142" rx="10" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="1.5"/>
+  <rect x="24" y="440" width="1552" height="30" rx="10" fill="#7C3AED"/>
+  <rect x="24" y="458" width="1552" height="12" fill="#7C3AED"/>
+  <text x="42" y="460" fill="#FFFFFF" font-size="13.5" font-weight="700">STAGE 3 &#x2014; Stream Synchronization, Work Descriptor Upload, CUDA Kernel Launch &amp; Proxy Activation</text>
+  <text x="1560" y="460" text-anchor="end" fill="#EDE9FE" font-size="11.5" font-family="monospace">group.cc:doLaunches() / enqueue.cc</text>
+
+  <!-- 3.1 -->
+  <rect x="44" y="482" width="356" height="86" rx="7" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.2" filter="url(#cardShadow)"/>
+  <text x="58" y="502" fill="#4C1D95" font-size="13" font-weight="700">3.1 ncclLaunchPrepare() Stream Sync</text>
+  <text x="58" y="520" fill="#334155" font-size="11.5">&#x2022; launchStream waits on all planner-&gt;streams,</text>
+  <text x="58" y="536" fill="#334155" font-size="11.5">  sharedRes-&gt;deviceStream &amp; context-&gt;launchOrder</text>
+  <text x="58" y="552" fill="#334155" font-size="11.5">&#x2022; Graph/Blocking: cudaLaunchHostFunc(hostStream)</text>
+
+  <!-- 3.2 -->
+  <rect x="428" y="482" width="356" height="86" rx="7" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.2" filter="url(#cardShadow)"/>
+  <text x="442" y="502" fill="#4C1D95" font-size="13" font-weight="700">3.2 uploadWork() (Before Kernel Launch)</text>
+  <text x="442" y="520" fill="#334155" font-size="11.5">&#x2022; Args: embedded inline in ncclDevKernelArgs</text>
+  <text x="442" y="536" fill="#334155" font-size="11.5">&#x2022; Fifo: copied to host-mapped workFifoBuf ring</text>
+  <text x="442" y="552" fill="#334155" font-size="11.5">&#x2022; Persistent: cudaMemcpyAsync to device workBuf</text>
+
+  <!-- 3.3 -->
+  <rect x="812" y="482" width="356" height="86" rx="7" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.2" filter="url(#cardShadow)"/>
+  <text x="826" y="502" fill="#4C1D95" font-size="13" font-weight="700">3.3 ncclLaunchKernel() (cuLaunchKernelEx)</text>
+  <text x="826" y="520" fill="#334155" font-size="11.5">&#x2022; grid = {nChannels, 1, 1}, block = {nWarps&#xD7;32, 1, 1}</text>
+  <text x="826" y="536" fill="#334155" font-size="11.5">&#x2022; CGA Cluster Dim (SM90+), MEM_SYNC_DOMAIN=Remote</text>
+  <text x="826" y="552" fill="#334155" font-size="11.5">&#x2022; LAUNCH_COMPLETION_EVENT (CUDA 12.3+)</text>
+
+  <!-- 3.4 -->
+  <rect x="1196" y="482" width="360" height="86" rx="7" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.2" filter="url(#cardShadow)"/>
+  <text x="1210" y="502" fill="#4C1D95" font-size="13" font-weight="700">3.4 hostStreamPlanTask() &amp; ncclLaunchFinish()</text>
+  <text x="1210" y="520" fill="#334155" font-size="11.5">&#x2022; uploadProxyOps() &#x2192; ncclProxyStart() wakes Proxy</text>
+  <text x="1210" y="536" fill="#334155" font-size="11.5">&#x2022; Records finishedEvent on launchStream;</text>
+  <text x="1210" y="552" fill="#334155" font-size="11.5">  deviceStream &amp; other userStreams wait on it</text>
+
+  <!-- Arrows Stage 2 -> Stage 3 -> inside Stage 3 -->
+  <path d="M 1376 410 L 1376 425 L 222 425 L 222 478" fill="none" stroke="#7C3AED" stroke-width="2" marker-end="url(#arrowPurple)"/>
+  <line x1="400" y1="525" x2="424" y2="525" stroke="#7C3AED" stroke-width="2" marker-end="url(#arrowPurple)"/>
+  <line x1="784" y1="525" x2="808" y2="525" stroke="#7C3AED" stroke-width="2" marker-end="url(#arrowPurple)"/>
+  <line x1="1168" y1="525" x2="1192" y2="525" stroke="#7C3AED" stroke-width="2" marker-end="url(#arrowPurple)"/>
+
+  <!-- ==================== STAGE 4: GPU DEVICE KERNEL EXECUTION ==================== -->
+  <rect x="24" y="598" width="990" height="456" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.5"/>
+  <rect x="24" y="598" width="990" height="30" rx="10" fill="#059669"/>
+  <rect x="24" y="616" width="990" height="12" fill="#059669"/>
+  <text x="42" y="618" fill="#FFFFFF" font-size="13.5" font-weight="700">STAGE 4 &#x2014; GPU Device Kernel Execution (1 CTA per Channel, Parallel Warp Pipelines)</text>
+  <text x="998" y="618" text-anchor="end" fill="#D1FAE5" font-size="11.5" font-family="monospace">device/common.h / all_reduce.h / prims_*.h</text>
+
+  <!-- 4.1 Kernel Entry -->
+  <rect x="44" y="640" width="950" height="92" rx="7" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.2" filter="url(#cardShadow)"/>
+  <text x="58" y="660" fill="#065F46" font-size="13" font-weight="700">4.1 ncclKernelMain() &#x2014; Per-CTA Initialization &amp; Batch Dispatch</text>
+  <text x="58" y="679" fill="#334155" font-size="11.5">&#x2022; Map blockIdx.x &#x2192; channelId via __popcll(channelMask); copy ncclDevKernelArgs to Shared Memory (ncclShmem)</text>
+  <text x="58" y="696" fill="#334155" font-size="11.5">&#x2022; Warp 0 loads ncclKernelComm; Warp 1 loads ncclDevChannel; remaining warps run loadWorkBatchToShmem() (ld.param / workBuf)</text>
+  <text x="58" y="713" fill="#064E3B" font-size="11.5" font-weight="600">&#x2022; Batch loop: profiler(START) &#x2192; RunWorkBatch::run() &#x2192; RunWorkColl&lt;ncclFuncAllReduce, T, RedOp, Algo, Proto&gt;::run() &#x2192; nextBatchIx</text>
+
+  <!-- 4.2 Algorithms -->
+  <rect x="44" y="746" width="465" height="292" rx="7" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.2" filter="url(#cardShadow)"/>
+  <text x="58" y="766" fill="#065F46" font-size="13" font-weight="700">4.2 AllReduce Collective Algorithms (all_reduce.h)</text>
+
+  <!-- Ring Sub-card -->
+  <rect x="58" y="778" width="437" height="106" rx="5" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1"/>
+  <text x="68" y="796" fill="#047857" font-size="12" font-weight="700">RING (runRing, ncclPatternRingTwice, 2(N-1) steps/loop)</text>
+  <text x="68" y="813" fill="#334155" font-size="11">&#x2022; ncclCollCbdPart() slices channelCount into N chunks (chunkCount)</text>
+  <text x="68" y="829" fill="#334155" font-size="11">&#x2022; Phase 1 (Reduce-Scatter): step 0 directSend &#x2192; (N-2) steps</text>
+  <text x="76" y="844" fill="#334155" font-size="11">directRecvReduceDirectSend &#x2192; step N-1 directRecvReduceCopyDirectSend(postOp)</text>
+  <text x="68" y="860" fill="#334155" font-size="11">&#x2022; Phase 2 (All-Gather): (N-2) directRecvCopyDirectSend &#x2192; directRecv</text>
+  <!-- Mini ring icon -->
+  <g transform="translate(425, 788)">
+    <circle cx="28" cy="24" r="18" fill="none" stroke="#10B981" stroke-width="1.8" stroke-dasharray="18,4"/>
+    <circle cx="28" cy="6" r="4.5" fill="#059669"/>
+    <circle cx="46" cy="24" r="4.5" fill="#059669"/>
+    <circle cx="28" cy="42" r="4.5" fill="#059669"/>
+    <circle cx="10" cy="24" r="4.5" fill="#059669"/>
+  </g>
+
+  <!-- Tree Sub-card -->
+  <rect x="58" y="892" width="437" height="70" rx="5" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1"/>
+  <text x="68" y="910" fill="#047857" font-size="12" font-weight="700">TREE (runTreeSplit, O(log N) latency, Dual-Binary Tree)</text>
+  <text x="68" y="926" fill="#334155" font-size="11">&#x2022; Warps split into Reduce-Up (tid &lt; nthreadsSplit) &amp; Bcast-Down</text>
+  <text x="68" y="942" fill="#334155" font-size="11">&#x2022; Leaves: directSend / directRecv; Middle: directRecvReduceDirectSend;</text>
+  <text x="68" y="956" fill="#334155" font-size="11">  Root (up==-1): directRecvReduceCopyDirectSend(postOp)</text>
+
+  <!-- NVLS / CollNet Sub-card -->
+  <rect x="58" y="968" width="437" height="58" rx="5" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1"/>
+  <text x="68" y="986" fill="#047857" font-size="12" font-weight="700">NVLS / NVLS_TREE / COLLNET (Hardware In-Network Reduction)</text>
+  <text x="68" y="1002" fill="#334155" font-size="11">&#x2022; Warps split: Scatter | Gather | Reduce (Multimem MC / SHARP) | Bcast</text>
+  <text x="68" y="1017" fill="#334155" font-size="11">&#x2022; Uses nvls-&gt;up/down/out or collnetDirect/Chain with NVLink Switch / NIC</text>
+
+  <!-- 4.3 Primitives & Protocols -->
+  <rect x="524" y="746" width="470" height="292" rx="7" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.2" filter="url(#cardShadow)"/>
+  <text x="538" y="766" fill="#065F46" font-size="13" font-weight="700">4.3 Primitives &amp; Protocol Mechanics (prims_*.h)</text>
+
+  <!-- Warp Roles -->
+  <rect x="538" y="778" width="442" height="52" rx="5" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1"/>
+  <text x="548" y="795" fill="#065F46" font-size="11.5" font-weight="700">CTA Thread Role Assignment &amp; Vectorized Compute:</text>
+  <text x="548" y="811" fill="#334155" font-size="11">&#x2022; Sync threads: RoleWaitRecv, RoleWaitSend, RolePostSend, RolePostRecv</text>
+  <text x="548" y="824" fill="#334155" font-size="11">&#x2022; Workers: reduceCopy&lt;Unroll, RedOp, T&gt;() using 128b vectorized loads/stores</text>
+
+  <!-- Simple Proto -->
+  <rect x="538" y="836" width="442" height="106" rx="5" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1"/>
+  <text x="548" y="854" fill="#047857" font-size="12" font-weight="700">SIMPLE Protocol (ProtoSimple&lt;2, 2&gt; &#x2014; High Bandwidth)</text>
+  <text x="548" y="870" fill="#334155" font-size="11">&#x2022; Out-of-band 8-slot Ring FIFO (buffs[SIMPLE]) + head / tail counters</text>
+  <text x="548" y="886" fill="#334155" font-size="11">&#x2022; Sender: waitPeer(head + 8 &#x2265; step + 2) &#x2192; store data &#x2192; fence_acq_rel_sys()</text>
+  <text x="556" y="901" fill="#334155" font-size="11">&#x2192; postPeer(st_relaxed_sys_global(tail, step))</text>
+  <text x="548" y="917" fill="#334155" font-size="11">&#x2022; Receiver: waitPeer(tail &#x2265; step + 2) &#x2192; reduceCopy &#x2192; postPeer(head)</text>
+  <text x="548" y="932" fill="#065F46" font-size="11" font-weight="600">&#x2022; Supports Direct P2P (DirectWrite/Read), NVLS (multimem), NetRegMode</text>
+
+  <!-- LL & LL128 Proto -->
+  <rect x="538" y="948" width="442" height="78" rx="5" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1"/>
+  <text x="548" y="966" fill="#047857" font-size="12" font-weight="700">LL &amp; LL128 Protocols (Inline Flag Sync &#x2014; Low Latency)</text>
+  <text x="548" y="982" fill="#334155" font-size="11">&#x2022; LL: 16B ncclLLFifoLine {data1, flag1, data2, flag2}; no fence needed,</text>
+  <text x="556" y="997" fill="#334155" font-size="11">receiver polls ld.volatile.global.v4.u32 until flag matches (50% BW)</text>
+  <text x="548" y="1012" fill="#334155" font-size="11">&#x2022; LL128: 128B line (15&#xD7;8B data + 1&#xD7;8B flag) &#x2192; ~93.75% BW efficiency</text>
+
+  <!-- Arrow Stage 3 -> Stage 4 -->
+  <path d="M 990 568 L 990 584 L 519 584 L 519 636" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#arrowPurple)"/>
+
+  <!-- ==================== STAGE 5: TRANSPORTS, MEMORY & PROXY/NIC ==================== -->
+  <!-- 5A: Intra-Node Transport -->
+  <rect x="1032" y="598" width="544" height="196" rx="10" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.5"/>
+  <rect x="1032" y="598" width="544" height="30" rx="10" fill="#D97706"/>
+  <rect x="1032" y="616" width="544" height="12" fill="#D97706"/>
+  <text x="1050" y="618" fill="#FFFFFF" font-size="13.5" font-weight="700">STAGE 5A &#x2014; Intra-Node Transports &amp; Buffers</text>
+  <text x="1560" y="618" text-anchor="end" fill="#FEF3C7" font-size="11.5" font-family="monospace">p2p.cc / shm.cc / nvls.cc</text>
+
+  <rect x="1050" y="640" width="508" height="140" rx="7" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.2" filter="url(#cardShadow)"/>
+  <text x="1064" y="660" fill="#92400E" font-size="12.5" font-weight="700">GPU-to-GPU Direct Data Paths (No Host Proxy in Loop)</text>
+  <text x="1064" y="680" fill="#334155" font-size="11.5">&#x2022; <tspan font-weight="700" fill="#B45309">P2P (NVLink / PCIe):</tspan> GPU reads/writes peer FIFO or directBuff via BAR/NVLink</text>
+  <text x="1064" y="698" fill="#334155" font-size="11.5">&#x2022; <tspan font-weight="700" fill="#B45309">NVLS (NVSwitch SHARP):</tspan> Hardware multimem.ld_reduce / multicast stores</text>
+  <text x="1064" y="716" fill="#334155" font-size="11.5">&#x2022; <tspan font-weight="700" fill="#B45309">SHM (Host Bounce):</tspan> Fallback via pinned host shared memory if no P2P</text>
+  <text x="1064" y="736" fill="#475569" font-size="10.8" font-family="monospace">Connector (ncclConnInfo): buffs[3], *head, *tail, step, connFifo[8]</text>
+  <rect x="1064" y="746" width="480" height="24" rx="4" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.8"/>
+  <text x="1074" y="762" fill="#78350F" font-size="10.5" font-weight="600">FIFO [0..7]: Producer writes &#x2192; *tail; Consumer reads &#x2192; *head</text>
+
+  <!-- 5B: Inter-Node Proxy & NIC -->
+  <rect x="1032" y="808" width="544" height="246" rx="10" fill="#FFF1F2" stroke="#FECDD3" stroke-width="1.5"/>
+  <rect x="1032" y="808" width="544" height="30" rx="10" fill="#E11D48"/>
+  <rect x="1032" y="826" width="544" height="12" fill="#E11D48"/>
+  <text x="1050" y="828" fill="#FFFFFF" font-size="13.5" font-weight="700">STAGE 5B &#x2014; Inter-Node Host Proxy Thread &amp; NIC (RDMA / Socket)</text>
+  <text x="1560" y="828" text-anchor="end" fill="#FFE4E6" font-size="11.5" font-family="monospace">proxy.cc / net.cc</text>
+
+  <rect x="1050" y="850" width="508" height="190" rx="7" fill="#FFFFFF" stroke="#FDA4AF" stroke-width="1.2" filter="url(#cardShadow)"/>
+  <text x="1064" y="870" fill="#9F1239" font-size="12.5" font-weight="700">ncclProxyProgress() Thread (CPU Async Progress Loop)</text>
+  <text x="1064" y="889" fill="#334155" font-size="11">&#x2022; Woken by ncclProxyStart() &#x2192; ncclProxyGetPostedOps() &#x2192; progressOps()</text>
+  <text x="1064" y="909" fill="#BE123C" font-size="11.5" font-weight="700">Send Pipeline (sendProxyProgress):</text>
+  <text x="1064" y="925" fill="#334155" font-size="11">  1. Poll *recvTail &gt; tail (or LL/LL128 inline flags) &amp; connFifo[slot].size != -1</text>
+  <text x="1064" y="940" fill="#334155" font-size="11">  2. ncclNet-&gt;isend(netSendComm, buff, size, sendMhandle) &#x2192; NIC RDMA Send</text>
+  <text x="1064" y="955" fill="#334155" font-size="11">  3. ncclNet-&gt;test() done &#x2192; reset connFifo.size=-1 &#x2192; *sendHead = base + done</text>
+  <text x="1064" y="975" fill="#BE123C" font-size="11.5" font-weight="700">Recv Pipeline (recvProxyProgress):</text>
+  <text x="1064" y="991" fill="#334155" font-size="11">  1. Post ncclNet-&gt;irecv() into GPU/Host FIFO (or user recvbuff if NetRegMode)</text>
+  <text x="1064" y="1006" fill="#334155" font-size="11">  2. test() done &#x2192; GDR flush (gdcFlush / iflush) &#x2192; *recvTail = base + transmitted</text>
+  <text x="1064" y="1021" fill="#334155" font-size="11">  3. Poll *sendHead &gt; base + done &#x2192; irecvConsumed() &#x2192; slot free for next step</text>
+
+  <!-- Bidirectional Data/Sync Arrows between Stage 4 and Stage 5 -->
+  <!-- Stage 3.4 -> Stage 5B (Proxy Start) -->
+  <path d="M 1380 568 L 1380 584 L 1584 584 L 1584 892 L 1562 892" fill="none" stroke="#E11D48" stroke-width="1.8" stroke-dasharray="6,3" marker-end="url(#arrowRose)"/>
+  <text x="1574" y="580" text-anchor="end" fill="#BE123C" font-size="10.5" font-weight="600">ncclProxyStart()</text>
+
+  <!-- Stage 4C <-> Stage 5A (Intra-Node P2P/NVLS) -->
+  <line x1="994" y1="680" x2="1046" y2="680" stroke="#059669" stroke-width="2.2" marker-end="url(#arrowEmerald)"/>
+  <line x1="1046" y1="704" x2="994" y2="704" stroke="#D97706" stroke-width="2.2" marker-end="url(#arrowAmber)"/>
+
+  <!-- Stage 4C <-> Stage 5B (tail/head handshake) -->
+  <line x1="994" y1="900" x2="1046" y2="900" stroke="#059669" stroke-width="2.2" marker-end="url(#arrowEmerald)"/>
+  <line x1="1046" y1="935" x2="994" y2="935" stroke="#E11D48" stroke-width="2.2" marker-end="url(#arrowRose)"/>
+  <text x="997" y="892" fill="#065F46" font-size="9.5" font-weight="700">tail</text>
+  <text x="997" y="950" fill="#9F1239" font-size="9.5" font-weight="700">head</text>
+
+  <!-- ==================== STAGE 6: COMPLETION & RECLAMATION ==================== -->
+  <rect x="24" y="1070" width="1552" height="150" rx="10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="24" y="1070" width="1552" height="30" rx="10" fill="#334155"/>
+  <rect x="24" y="1088" width="1552" height="12" fill="#334155"/>
+  <text x="42" y="1090" fill="#FFFFFF" font-size="13.5" font-weight="700">STAGE 6 &#x2014; Completion Signaling, Stream Advancement &amp; Asynchronous Resource Reclamation</text>
+  <text x="1560" y="1090" text-anchor="end" fill="#E2E8F0" font-size="11.5" font-family="monospace">common.h / enqueue.cc / group.cc</text>
+
+  <!-- 6.1 -->
+  <rect x="44" y="1112" width="480" height="94" rx="7" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.2" filter="url(#cardShadow)"/>
+  <text x="58" y="1132" fill="#0F172A" font-size="13" font-weight="700">6.1 GPU Kernel &amp; CUDA Stream Completion</text>
+  <text x="58" y="1150" fill="#334155" font-size="11.5">&#x2022; profiler(FINI) updates channel workCounter &amp; progressCounters</text>
+  <text x="58" y="1166" fill="#334155" font-size="11.5">&#x2022; finishedEvent signals launchStream done &#x2192; unblocks userStreams</text>
+  <text x="58" y="1182" fill="#334155" font-size="11.5">&#x2022; ncclStreamAdvanceToEvent() updates sharedRes-&gt;deviceStream</text>
+  <text x="58" y="1198" fill="#475569" font-size="11" font-family="monospace">  Application consumes recvbuff after stream sync / next op</text>
+
+  <!-- 6.2 -->
+  <rect x="556" y="1112" width="490" height="94" rx="7" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.2" filter="url(#cardShadow)"/>
+  <text x="570" y="1132" fill="#0F172A" font-size="13" font-weight="700">6.2 Plan, Task &amp; ProxyOp Reclamation</text>
+  <text x="570" y="1150" fill="#334155" font-size="11.5">&#x2022; hostStreamPlanTask() enqueues plan-&gt;reclaimer to callbackQueue</text>
+  <text x="570" y="1166" fill="#334155" font-size="11.5">&#x2022; ncclCommPollCallbacks() executes reclaimPlan(): frees ncclTaskColl,</text>
+  <text x="570" y="1182" fill="#334155" font-size="11.5">  ncclProxyOp, ncclKernelPlan to memPool_* &amp; deregisters temp UB</text>
+  <text x="570" y="1198" fill="#475569" font-size="11" font-family="monospace">  KernelFinishCallback_fn advances comm-&gt;workFifoConsumed</text>
+
+  <!-- 6.3 -->
+  <rect x="1078" y="1112" width="478" height="94" rx="7" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.2" filter="url(#cardShadow)"/>
+  <text x="1092" y="1132" fill="#0F172A" font-size="13" font-weight="700">6.3 Group Exit &amp; Error / Graph Lifecycle</text>
+  <text x="1092" y="1150" fill="#334155" font-size="11.5">&#x2022; ncclGroupCommLeave() pops memScoped stack &amp; resets planner</text>
+  <text x="1092" y="1166" fill="#334155" font-size="11.5">&#x2022; Non-blocking comms: ncclCommGetAsyncError() tracks async status</text>
+  <text x="1092" y="1182" fill="#334155" font-size="11.5">&#x2022; CUDA Graph mode: persistent plan kept until persistentDestructor()</text>
+  <text x="1092" y="1198" fill="#475569" font-size="11" font-family="monospace">  (replayed via hostStreamPlanCallback on every graph launch)</text>
+
+  <!-- Arrows Stage 4/5 -> Stage 6 -->
+  <line x1="284" y1="1054" x2="284" y2="1108" stroke="#475569" stroke-width="2" marker-end="url(#arrowSlate)"/>
+  <line x1="800" y1="1054" x2="800" y2="1108" stroke="#475569" stroke-width="2" marker-end="url(#arrowSlate)"/>
+  <line x1="1317" y1="1054" x2="1317" y2="1108" stroke="#475569" stroke-width="2" marker-end="url(#arrowSlate)"/>
+</svg>
